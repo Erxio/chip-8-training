@@ -248,4 +248,28 @@ mod tests {
         assert_eq!(result.nn, 0x23, "nn test");
         assert_eq!(result.nnn, 0x123, "nnn test");
     }
+    #[test]
+    fn test_opcode_0000() {
+        let cmd: u32 = 0x0000;
+        let result = translate(&cmd);
+
+        assert_eq!(result.cmd, 0x0, "cmd test");
+        assert_eq!(result.x, 0x0, "x test");
+        assert_eq!(result.y, 0x0, "y test");
+        assert_eq!(result.n, 0x0, "n test");
+        assert_eq!(result.nn, 0x00, "nn test");
+        assert_eq!(result.nnn, 0x000, "nnn test");
+    }
+    #[test]
+    fn test_opcode_ffff() {
+        let cmd: u32 = 0xffff;
+        let result = translate(&cmd);
+
+        assert_eq!(result.cmd, 0xf, "cmd test");
+        assert_eq!(result.x, 0xf, "x test");
+        assert_eq!(result.y, 0xf, "y test");
+        assert_eq!(result.n, 0xf, "n test");
+        assert_eq!(result.nn, 0xff, "nn test");
+        assert_eq!(result.nnn, 0xfff, "nnn test");
+    }
 }
