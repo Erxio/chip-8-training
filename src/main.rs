@@ -26,6 +26,10 @@ fn translate(instruction: &u32) -> InstructionData {
     }
 }
 
+fn combine_u8_to_u16(a: u8, b: u8) -> u16 {
+    (a as u16) * (256) + (b as u16)
+}
+
 #[cfg(test)]
 mod tests {
     // Note this useful idiom: importing names from outer (for mod tests) scope.
@@ -42,6 +46,31 @@ mod tests {
         assert_eq!(result.n, 0xc, "n test");
         assert_eq!(result.nn, 0xdc, "nn test");
         assert_eq!(result.nnn, 0xedc, "nnn test");
+    }
+
+    #[test]
+    fn test_combine_u8_to_u16_1() {
+        assert_eq!(combine_u8_to_u16(0x11, 0x22), 0x1122);
+    }
+
+    #[test]
+    fn test_combine_u8_to_u16_2() {
+        assert_eq!(combine_u8_to_u16(0x40, 0x02), 0x4002);
+    }
+
+    #[test]
+    fn test_combine_u8_to_u16_3() {
+        assert_eq!(combine_u8_to_u16(0x05, 0x90), 0x0590);
+    }
+
+    #[test]
+    fn test_combine_u8_to_u16_4() {
+        assert_eq!(combine_u8_to_u16(0x00, 0x00), 0x0000);
+    }
+
+    #[test]
+    fn test_combine_u8_to_u16_5() {
+        assert_eq!(combine_u8_to_u16(0xFF, 0xFF), 0xFFFF);
     }
 }
 
