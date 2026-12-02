@@ -1,7 +1,7 @@
 # Written answers for Homework 0
 > What happened with + in debug vs release, and why do you think Rust chose that?
 
-In the debug build, I get a panic with the message `attempt to add with overflow`. With `--release` my application ran and printed out `44`. Rust ommits the overflow checks in `--release` because of preformance reasons.
+In the debug build, I get a panic with the message `attempt to add with overflow`. With `--release` my application ran and printed out `44` (result of `200 + 100 % 256`). Rust ommits the overflow checks in `--release` because of preformance reasons.
 
 > Why did you pick the return type you did for N vs NNN?
 
@@ -9,4 +9,4 @@ In the debug build, I get a panic with the message `attempt to add with overflow
 
 
 ## Regarding Clippy warnings
-The clippy warning `warning: fields \`cmd\`, \`x\`, \`y\`, \`n\`, and \`nnn\` are never read` are ignored by me due to the later planned use of these variables.
+The clippy warning 'warning: fields `cmd`, `x`, `y`, `n`, and `nnn` are never read' are ignored by me due to the later planned use of these variables.
