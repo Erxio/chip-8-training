@@ -15,18 +15,18 @@ pub mod chip8 {
         let x: u8 = ((instruction >> 8) & 0b0000_1111) as u8;
         let y: u8 = ((instruction & 0b1111_0000) >> 4) as u8;
         let n: u8 = (instruction & 0b0000_1111) as u8;
+        let nn: u8 = (instruction & 0b0000_0000_1111_1111) as u8;
 
         // converting using `as u16` should be fine here since I made sure that the 16 relevant bits are at the correct positions
-        let nn: u8 = (instruction & 0b0000_0000_1111_1111) as u8;
         let nnn: u16 = instruction & 0b0000_1111_1111_1111;
 
         InstructionData {
-            cmd: cmd,
-            x: x,
-            y: y,
-            n: n,
-            nn: nn,
-            nnn: nnn,
+            cmd,
+            x,
+            y,
+            n,
+            nn,
+            nnn,
         }
     }
 
